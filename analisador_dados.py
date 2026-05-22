@@ -61,6 +61,73 @@ class DataAnalyzer:
         print("✅ Dados de exemplo criados com sucesso!")
         return True
     
+    # ===========================================
+    # NOVA FUNÇÃO: LIMPEZA DE DADOS
+    # ===========================================
+    def clean_data(self):
+        """Limpeza e tratamento dos dados"""
+        if self.data is None:
+            print("❌ Nenhum dado carregado!")
+            return
+        
+        print("\n" + "="*60)
+        print("🧹 LIMPEZA E TRATAMENTO DE DADOS")
+        print("="*60)
+        
+        # 1. Remover duplicatas
+        duplicatas_antes = len(self.data)
+        self.data.drop_duplicates(inplace=True)
+        duplicatas_depois = len(self.data)
+        duplicatas_removidas = duplicatas_antes - duplicatas_depois
+        
+        if duplicatas_removidas > 0:
+            print(f"✅ Duplicatas removidas: {duplicatas_removidas}")
+        else:
+            print(f"✅ Nenhuma duplicata encontrada")
+        
+        # 2. Tratar valores nulos
+        print("\n🔍 Verificando valores nulos...")
+        total_nulos = self.data.isnull().sum().sum()
+        
+        if total_nulos > 0:
+            print(f"⚠️ Encontrados {total_nulos} valores nulos")
+            
+            for col in self.data.columns:
+                qtd_nulos = self.data[col].isnull().sum()
+                
+                if qtd_nulos > 0:
+                    # Para colunas numéricas, preencher com mediana
+                    if self.data[col].dtype in ['int64', 'float64']:
+                        mediana = self.data[col].median()
+                        self.data[col].fillna(mediana, inplace=True)
+                        print(f"   🔧 {col}: {qtd_nulos} nulos → preenchidos com mediana ({mediana:.2f})")
+                    
+                    # Para colunas de texto, preencher com 'Não informado'
+                    else:
+                        self.data[col].fillna('Não informado', inplace=True)
+                        print(f"   🔧 {col}: {qtd_nulos} nulos → preenchidos com 'Não informado'")
+        else:
+            print("✅ Nenhum valor nulo encontrado!")
+        
+        # 3. Corrigir tipos de dados
+        print("\n🔧 Corrigindo tipos de dados...")
+        for col in self.data.columns:
+            # Tentar converter colunas numéricas que estão como texto
+            if self.data[col].dtype == 'object':
+                try:
+                    self.data[col] = pd.to_numeric(self.data[col])
+                    print(f"   ✅ {col}: convertido para numérico")
+                except:
+                    pass
+        
+        # 4. Remover espaços extras em colunas de texto
+        text_cols = self.data.select_dtypes(include=['object']).columns
+        for col in text_cols:
+            self.data[col] = self.data[col].str.strip()
+        
+        print("\n✅ Limpeza de dados concluída com sucesso!")
+        print(f"📊 Dataset final: {self.data.shape[0]} linhas x {self.data.shape[1]} colunas")
+    
     def show_basic_info(self):
         """Mostra informações básicas do dataset"""
         if self.data is None:
@@ -74,6 +141,9 @@ class DataAnalyzer:
         print("\n🔍 Primeiras 5 linhas:")
         print(self.data.head())
         
+        print("\n🔍 Últimas 5 linhas:")
+        print(self.data.tail())
+        
         print("\n📋 Informações do dataset:")
         print(self.data.info())
         
@@ -82,6 +152,9 @@ class DataAnalyzer:
         
         print("\n❓ Valores nulos:")
         print(self.data.isnull().sum())
+        
+        print("\n📊 Tipos de dados:")
+        print(self.data.dtypes)
         
     def analyze_numeric_data(self):
         """Analisa dados numéricos"""
@@ -110,6 +183,7 @@ class DataAnalyzer:
             print(f"   • Máximo: {self.data[col].max():.2f}")
             print(f"   • Quartil 25%: {self.data[col].quantile(0.25):.2f}")
             print(f"   • Quartil 75%: {self.data[col].quantile(0.75):.2f}")
+            print(f"   • Soma total: {self.data[col].sum():.2f}")
     
     def analyze_categorical_data(self):
         """Analisa dados categóricos"""
@@ -131,10 +205,133 @@ class DataAnalyzer:
         
         for col in categorical_cols:
             print(f"\n📋 Frequência da coluna '{col}':")
+            print(f"   • Categorias únicas: {self.data[col].nunique()}")
+            print(f"   • Categoria mais comum: {self.data[col].mode()[0] if not self.data[col].mode().empty else 'N/A'}")
+            print()
+            
             value_counts = self.data[col].value_counts()
             for value, count in value_counts.head(10).items():
                 percentage = (count / len(self.data)) * 100
-                print(f"   • {value}: {count} ({percentage:.1f}%)")
+                bar = "█" * int(percentage / 2)  # Barra de progresso simples
+                print(f"   • {value:<20} {count:>5} ({percentage:>5.1f}%) {bar}")
+    
+    # ===========================================
+    # NOVA FUNÇÃO: ANÁLISES AVANÇADAS
+    # ===========================================
+    def advanced_analysis(self):
+        """Análises avançadas: correlações, outliers, tendências"""
+        if self.data is None:
+            print("❌ Nenhum dado carregado!")
+            return
+        
+        print("\n" + "="*60)
+        print("🚀 ANÁLISES AVANÇADAS")
+        print("="*60)
+        
+        numeric_cols = self.data.select_dtypes(include=[np.number]).columns
+        
+        # 1. ANÁLISE DE CORRELAÇÕES
+        if len(numeric_cols) > 1:
+            print("\n📊 MATRIZ DE CORRELAÇÃO (Top correlações):")
+            corr_matrix = self.data[numeric_cols].corr()
+            
+            correlacoes = []
+            for i in range(len(corr_matrix.columns)):
+                for j in range(i+1, len(corr_matrix.columns)):
+                    corr = corr_matrix.iloc[i, j]
+                    if abs(corr) > 0.3:  # Correlação significativa
+                        correlacoes.append((corr_matrix.columns[i], 
+                                          corr_matrix.columns[j], 
+                                          corr))
+            
+            if correlacoes:
+                # Ordenar por força da correlação
+                correlacoes.sort(key=lambda x: abs(x[2]), reverse=True)
+                
+                for col1, col2, corr in correlacoes[:5]:  # Top 5
+                    # Classificar a correlação
+                    if abs(corr) > 0.7:
+                        forca = "Forte"
+                    elif abs(corr) > 0.5:
+                        forca = "Moderada"
+                    else:
+                        forca = "Fraca"
+                    
+                    direcao = "Positiva" if corr > 0 else "Negativa"
+                    print(f"   {col1} x {col2}: {corr:.3f} ({forca} - {direcao})")
+            else:
+                print("   Nenhuma correlação significativa encontrada")
+        
+        # 2. DETECÇÃO DE OUTLIERS
+        print("\n⚠️ DETECÇÃO DE OUTLIERS (Método IQR):")
+        outliers_encontrados = False
+        
+        for col in numeric_cols:
+            Q1 = self.data[col].quantile(0.25)
+            Q3 = self.data[col].quantile(0.75)
+            IQR = Q3 - Q1
+            limite_inferior = Q1 - 1.5 * IQR
+            limite_superior = Q3 + 1.5 * IQR
+            
+            outliers = self.data[(self.data[col] < limite_inferior) | 
+                               (self.data[col] > limite_superior)]
+            
+            if len(outliers) > 0:
+                outliers_encontrados = True
+                pct_outliers = (len(outliers) / len(self.data)) * 100
+                print(f"   • {col}: {len(outliers)} outliers ({pct_outliers:.1f}%)")
+                print(f"     Limites: [{limite_inferior:.2f} - {limite_superior:.2f}]")
+        
+        if not outliers_encontrados:
+            print("   ✅ Nenhum outlier significativo detectado")
+        
+        # 3. ANÁLISE TEMPORAL (se existir coluna de data)
+        date_cols = self.data.select_dtypes(include=['datetime64']).columns
+        if len(date_cols) > 0 and len(numeric_cols) > 0:
+            print(f"\n📈 ANÁLISE TEMPORAL:")
+            
+            # Criar cópia para não modificar original
+            df_temp = self.data.copy()
+            df_temp.set_index(date_cols[0], inplace=True)
+            
+            # Agrupar por mês
+            coluna_analise = numeric_cols[0]
+            try:
+                monthly = df_temp[coluna_analise].resample('M').agg(['sum', 'mean', 'count'])
+                
+                print(f"   📊 Resumo mensal de '{coluna_analise}':")
+                print(monthly.tail())
+                
+                # Calcular crescimento
+                if len(monthly) > 1:
+                    crescimento = monthly['sum'].pct_change().mean() * 100
+                    print(f"\n   📈 Crescimento médio mensal: {crescimento:.2f}%")
+                    
+                    # Melhor e pior mês
+                    melhor_mes = monthly['sum'].idxmax()
+                    pior_mes = monthly['sum'].idxmin()
+                    print(f"   📈 Melhor mês: {melhor_mes.strftime('%B/%Y')} - R$ {monthly['sum'].max():.2f}")
+                    print(f"   📉 Pior mês: {pior_mes.strftime('%B/%Y')} - R$ {monthly['sum'].min():.2f}")
+            except:
+                print("   ⚠️ Não foi possível realizar análise temporal")
+        
+        # 4. RESUMO EXECUTIVO
+        print("\n" + "="*60)
+        print("📋 RESUMO EXECUTIVO")
+        print("="*60)
+        print(f"✅ Dataset analisado: {self.data.shape[0]} registros")
+        print(f"✅ Variáveis numéricas: {len(numeric_cols)}")
+        print(f"✅ Dados completos: {(1 - self.data.isnull().sum().sum()/len(self.data))*100:.1f}%")
+        
+        # Recomendações automáticas
+        print("\n💡 INSIGHTS AUTOMÁTICOS:")
+        if len(numeric_cols) > 1:
+            # Verificar se há correlações fortes
+            if correlacoes and any(abs(c[2]) > 0.7 for c in correlacoes):
+                print("   • Existem correlações fortes entre variáveis - considere análise multivariada")
+            if outliers_encontrados:
+                print("   • Foram encontrados outliers - verifique se são erros ou casos especiais")
+            print("   • Considere criar dashboard para monitoramento contínuo")
     
     def create_visualizations(self):
         """Cria visualizações dos dados"""
@@ -259,14 +456,23 @@ class DataAnalyzer:
             # Valores nulos
             f.write("\n\n❓ Valores Nulos:\n")
             f.write(self.data.isnull().sum().to_string())
+            
+            # Top categorias
+            categorical_cols = self.data.select_dtypes(include=['object']).columns
+            if len(categorical_cols) > 0:
+                f.write(f"\n\n📋 Top 5 - {categorical_cols[0]}:\n")
+                f.write(self.data[categorical_cols[0]].value_counts().head().to_string())
         
         print(f"✅ Relatório exportado para: {report_file}")
+
 
 def main():
     """Função principal do analisador de dados"""
     
     print("="*60)
-    print("📊 ANALISADOR DE DADOS EM PYTHON")
+    print("📊 ANALISADOR DE DADOS EM PYTHON - VERSÃO PROFISSIONAL")
+    print("="*60)
+    print("🚀 Com limpeza de dados, análises avançadas e detecção de outliers")
     print("="*60)
     
     analyzer = DataAnalyzer()
@@ -277,15 +483,17 @@ def main():
         print("="*60)
         print("1. 📁 Carregar arquivo de dados")
         print("2. 🎲 Usar dados de exemplo")
-        print("3. 📊 Informações básicas")
-        print("4. 📈 Análise numérica")
-        print("5. 📋 Análise categórica")
-        print("6. 📊 Criar visualizações")
-        print("7. 💾 Exportar análise")
-        print("8. 🚪 Sair")
+        print("3. 🧹 Limpeza e tratamento de dados")      # NOVO
+        print("4. 📊 Informações básicas")
+        print("5. 📈 Análise numérica")
+        print("6. 📋 Análise categórica")
+        print("7. 🚀 Análises avançadas")                 # NOVO
+        print("8. 📊 Criar visualizações")
+        print("9. 💾 Exportar análise")
+        print("10. 🚪 Sair")
         print("="*60)
         
-        option = input("\n🔢 Escolha uma opção (1-8): ").strip()
+        option = input("\n🔢 Escolha uma opção (1-10): ").strip()
         
         if option == '1':
             file_path = input("📁 Digite o caminho do arquivo: ").strip()
@@ -296,22 +504,29 @@ def main():
             analyzer.create_sample_data()
         
         elif option == '3':
-            analyzer.show_basic_info()
+            analyzer.clean_data()
         
         elif option == '4':
-            analyzer.analyze_numeric_data()
+            analyzer.show_basic_info()
         
         elif option == '5':
-            analyzer.analyze_categorical_data()
+            analyzer.analyze_numeric_data()
         
         elif option == '6':
-            analyzer.create_visualizations()
+            analyzer.analyze_categorical_data()
         
         elif option == '7':
-            analyzer.export_analysis()
+            analyzer.advanced_analysis()
         
         elif option == '8':
+            analyzer.create_visualizations()
+        
+        elif option == '9':
+            analyzer.export_analysis()
+        
+        elif option == '10':
             print("\n👋 Obrigado por usar o Analisador de Dados!")
+            print("⭐ Não esqueça de dar uma estrela no GitHub!")
             break
         
         else:
