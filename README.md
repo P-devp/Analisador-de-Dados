@@ -1,226 +1,249 @@
-# 📊 Python Data Analyzer - Versão Profissional
+# 📊 Python Data Analyzer - Professional Edition
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org)
-[![Pandas](https://img.shields.io/badge/Pandas-1.3+-green.svg)](https://pandas.pydata.org)
-[![Matplotlib](https://img.shields.io/badge/Matplotlib-3.4+-red.svg)](https://matplotlib.org)
-[![Seaborn](https://img.shields.io/badge/Seaborn-0.11+-purple.svg)](https://seaborn.pydata.org)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Professional-success.svg)]()
+<div align="center">
 
-> 🚀 Analisador de dados completo com limpeza automática, detecção de outliers e análises avançadas. Transforme dados brutos em insights valiosos!
+[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
+[![Pandas](https://img.shields.io/badge/Pandas-1.3+-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org)
+[![NumPy](https://img.shields.io/badge/NumPy-1.21+-013243?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org)
+[![Matplotlib](https://img.shields.io/badge/Matplotlib-3.4+-11557C?style=for-the-badge&logo=python&logoColor=white)](https://matplotlib.org)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)]()
 
----
+<br/>
 
-## ✨ Funcionalidades
+### 🔍 *Transform Raw Data into Actionable Insights*
 
-### 🔧 Processamento de Dados
-- 📁 **Carregamento múltiplos formatos**: CSV, Excel, JSON, TXT
-- 🧹 **Limpeza automática**: Remove duplicatas, trata nulos, corrige tipos
-- 🎲 **Dataset exemplo**: Para testes rápidos sem arquivo externo
+[📖 Features](#-features) • [🚀 Quick Start](#-quick-start) • [📊 Examples](#-examples) • [🤝 Contributing](#-contributing)
 
-### 📊 Análises
-- 📈 **Análise numérica**: Média, mediana, desvio padrão, quartis
-- 📋 **Análise categórica**: Distribuições, frequências, percentuais
-- 🚀 **Análises avançadas**: 
-  - Matriz de correlação com classificação
-  - Detecção de outliers (Método IQR)
-  - Análise de tendências temporais
-  - Insights automáticos
+[🇧🇷 Versão em Português](README-pt-BR.md)
 
-### 📉 Visualizações
-- 📊 Histogramas de distribuição
-- 📦 Boxplots para outliers
-- 🔥 Matriz de correlação
-- 📊 Gráficos de barras categóricos
-
-### 💾 Exportação
-- 📄 Relatório TXT detalhado
-- 📊 Dados processados em CSV
-- 🖼️ Gráficos em PNG de alta qualidade
+</div>
 
 ---
 
-## 🚀 Como Usar
+## 🌟 Overview
 
-### 📦 Pré-requisitos
+**Python Data Analyzer** is a comprehensive data analysis tool that automates the entire workflow from data cleaning to insight generation. Built with modern Python libraries, it provides professional-grade analytics with an intuitive interactive interface.
+
+### ✨ Why This Tool?
+
+- 🎯 **One-stop solution**: Load → Clean → Analyze → Visualize → Export
+- 🧠 **Smart automation**: Automatic outlier detection and correlation analysis
+- 📊 **Professional outputs**: Publication-ready visualizations and reports
+- 🚀 **Beginner-friendly**: Interactive menu, no coding required
+- 💼 **Production-ready**: Robust error handling and multiple format support
+
+---
+
+## ✨ Features
+
+### 🔧 Data Processing
+| Feature | Description |
+|---------|-------------|
+| 📁 **Multi-format Loader** | CSV, Excel, JSON, TXT support |
+| 🧹 **Auto Cleaning** | Duplicate removal, null handling, type correction |
+| 🎲 **Sample Dataset** | 100 sales records for quick testing |
+
+### 📊 Analysis Capabilities
+- 📈 **Numerical Analysis**: Mean, median, std, quartiles, sum
+- 📋 **Categorical Analysis**: Distributions, frequencies, percentages
+- 🚀 **Advanced Analytics**: 
+  - Correlation matrix with classification
+  - Outlier detection (IQR method)
+  - Temporal trend analysis
+  - Automated insights
+- 💡 **Auto Insights**: Automatic pattern detection and recommendations
+
+### 📉 Visualization
+- 📊 Distribution histograms
+- 📦 Box plots for outlier detection
+- 🔥 Correlation heatmaps
+- 📊 Bar charts for categorical data
+
+### 💾 Export
+- 📄 Detailed TXT reports
+- 📊 Processed CSV files
+- 🖼️ High-quality PNG graphics
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
 
 ```bash
-# Verifique sua versão do Python
-python --version  # Necessário Python 3.8+
-
-🔧 Instalação
+python --version  # Requires Python 3.8+
+Installation
 bash
-# 1. Clone o repositório
-git clone https://github.com/SEU_USUARIO/python-data-analyzer.git
+# Clone the repository
+git clone https://github.com/DomenicoKrlos/python-data-analyzer.git
 
-# 2. Entre na pasta do projeto
+# Navigate to project folder
 cd python-data-analyzer
 
-# 3. Instale as dependências
+# Install dependencies
 pip install -r requirements.txt
-▶️ Executando o Programa
+Run
 bash
-# Inicie o analisador
 python analisador_dados.py
-📖 Guia de Uso Passo a Passo
-🚀 Fluxo Recomendado:
-bash
-1. Execute: python analisador_dados.py
-2. Opção 2: 🎲 Usar dados de exemplo
-3. Opção 3: 🧹 Limpeza e tratamento de dados    # NOVO!
-4. Opção 4: 📊 Informações básicas
-5. Opção 7: 🚀 Análises avançadas              # NOVO!
-6. Opção 8: 📊 Criar visualizações
-7. Opção 9: 💾 Exportar análise
-Método 1: Com dados de exemplo (Recomendado)
+Recommended Workflow
+Option 2 → 🎲 Create sample data (100 records)
+
+Option 3 → 🧹 Auto-clean and treat data
+
+Option 4 → 📊 View basic information
+
+Option 7 → 🚀 Run advanced analysis
+
+Option 8 → 📈 Generate visualizations
+
+Option 9 → 💾 Export everything
+
+📊 Examples
+Data Cleaning Output
 text
-1. Opção 2: Cria automaticamente 100 registros de vendas
-2. Opção 3: Limpa e trata os dados automaticamente
-3. Explore as análises nas opções 4-7
-4. Gere gráficos na opção 8
-Método 2: Com seu próprio arquivo
-text
-1. Opção 1: Carregue seu arquivo (CSV, Excel, JSON)
-2. Opção 3: Execute a limpeza automática
-3. Opção 7: Veja correlações e outliers
-4. Opção 8: Gere visualizações profissionais
-5. Opção 9: Exporte tudo
-Método 3: Com o dataset incluído
-text
-1. Use dados_vendas.csv (50 registros reais de vendas)
-2. Siga o fluxo recomendado acima
-📊 Exemplos de Resultados
-🧹 Limpeza de Dados
-text
-🧹 LIMPEZA E TRATAMENTO DE DADOS
+🧹 DATA CLEANING AND TREATMENT
 ============================================================
-✅ Duplicatas removidas: 2
-🔧 Preço: 5 nulos → preenchidos com mediana (R$ 350.00)
-✅ Limpeza de dados concluída com sucesso!
-📊 Dataset final: 98 linhas x 8 colunas
-🚀 Análises Avançadas
+✅ Duplicates removed: 2
+🔧 Price: 5 nulls → filled with median ($350.00)
+✅ Data cleaning completed successfully!
+📊 Final dataset: 98 rows x 8 columns
+Advanced Analysis Output
 text
-📊 MATRIZ DE CORRELAÇÃO:
-   Quantidade x Total_Venda: 0.823 (Forte - Positiva)
-   Preço x Ticket_Médio: 0.756 (Forte - Positiva)
+🚀 ADVANCED ANALYSIS
+============================================================
+📊 CORRELATION MATRIX:
+   Quantity x Total_Sales: 0.823 (Strong - Positive)
+   Price x Avg_Ticket: 0.756 (Strong - Positive)
 
-⚠️ DETECÇÃO DE OUTLIERS:
-   • Total_Venda: 3 outliers (3.0%)
-     Limites: [R$ 1.200 - R$ 45.500]
+⚠️ OUTLIER DETECTION:
+   • Total_Sales: 3 outliers (3.0%)
+     Bounds: [$1,200 - $45,500]
 
-📈 ANÁLISE TEMPORAL:
-   📈 Crescimento médio mensal: 12.5%
-   📈 Melhor mês: Março/2024 - R$ 156.789
-   📉 Pior mês: Janeiro/2024 - R$ 89.456
+📈 TEMPORAL ANALYSIS:
+   📈 Average monthly growth: 12.5%
+   📈 Best month: March/2024 - $156,789
+   📉 Worst month: January/2024 - $89,456
 
-💡 INSIGHTS AUTOMÁTICOS:
-   • Existem correlações fortes entre variáveis
-   • Foram encontrados outliers - verificar casos especiais
-   • Considere criar dashboard para monitoramento contínuo
-📁 Estrutura do Projeto
+💡 AUTOMATED INSIGHTS:
+   • Strong correlations found between variables
+   • Outliers detected - verify special cases
+📁 Project Structure
 text
 python-data-analyzer/
 │
-├── analisador_dados.py      # Script principal (versão profissional)
-├── dados_vendas.csv         # Dataset de exemplo (50 registros)
-├── requirements.txt         # Dependências do projeto
-├── README.md               # Documentação completa
-├── LICENSE                 # Licença MIT
+├── analisador_dados.py      # Main script (Professional Edition)
+├── dados_vendas.csv         # Sample dataset (50 records)
+├── requirements.txt         # Project dependencies
+├── README.md               # Documentation (English)
+├── README-pt-BR.md         # Documentation (Portuguese)
+├── LICENSE                 # MIT License
 │
-├── graficos/               # Visualizações geradas
-│   ├── histogramas.png     # Distribuição das variáveis
-│   ├── boxplot.png         # Análise de outliers
-│   ├── correlacao.png      # Matriz de correlação
-│   └── categoricos.png     # Top 10 categorias
+├── graficos/               # Generated visualizations
+│   ├── histogramas.png     # Variable distributions
+│   ├── boxplot.png         # Outlier analysis
+│   ├── correlacao.png      # Correlation matrix
+│   └── categoricos.png     # Top 10 categories
 │
-└── relatorios/             # Relatórios exportados
-    ├── analise_[data].csv  # Dados processados
-    └── relatorio_[data].txt # Relatório detalhado
-🛠️ Tecnologias Utilizadas
-Tecnologia	Versão	Finalidade
-Python	3.8+	Linguagem principal
-Pandas	1.3+	Manipulação e análise de dados
-NumPy	1.21+	Operações numéricas
-Matplotlib	3.4+	Visualizações gráficas
-Seaborn	0.11+	Gráficos estatísticos avançados
-OpenPyXL	3.0+	Suporte a arquivos Excel
-🎯 Casos de Uso
-📊 Análise de Vendas: Faturamento, produtos, vendedores, regiões
+└── relatorios/             # Exported reports
+    ├── analise_[date].csv  # Processed data
+    └── relatorio_[date].txt # Detailed report
+🛠️ Tech Stack
+Technology	Version	Purpose
+Python	3.8+	Core Language
+Pandas	1.3+	Data Manipulation
+NumPy	1.21+	Numerical Computing
+Matplotlib	3.4+	Data Visualization
+Seaborn	0.11+	Statistical Graphics
+OpenPyXL	3.0+	Excel Support
+🎯 Use Cases
+📊 Sales Analysis: Revenue, products, sellers, regions
 
-📈 Métricas de Marketing: Campanhas, conversões, ROI
+📈 Marketing Metrics: Campaigns, conversions, ROI
 
-💰 Dados Financeiros: Receitas, despesas, margens
+💰 Financial Data: Revenue, expenses, margins
 
-📋 Pesquisas e Surveys: Respostas, perfis, NPS
+📋 Surveys & Research: Responses, profiles, NPS
 
-🏢 RH e People Analytics: Headcount, turnover, desempenho
+🏢 HR Analytics: Headcount, turnover, performance
 
-📚 Dados Acadêmicos: Notas, frequência, correlações
+📚 Academic Data: Grades, attendance, correlations
 
-🏥 Saúde: Dados de pacientes, tratamentos
+🏥 Healthcare: Patient data, treatments
 
-🛒 E-commerce: Pedidos, clientes, produtos
+🛒 E-commerce: Orders, customers, products
 
-🚀 Features Implementadas
-Carregamento multi-formato (CSV, Excel, JSON, TXT)
+🚀 Implemented Features
+Multi-format data loading (CSV, Excel, JSON, TXT)
 
-Limpeza automática de dados
+Automated data cleaning
 
-Tratamento de valores nulos
+Null value treatment (numeric and categorical)
 
-Remoção de duplicatas
+Duplicate removal
 
-Análise estatística completa
+Data type correction
 
-Detecção de outliers (IQR)
+Complete statistical analysis
 
-Matriz de correlação
+Outlier detection (IQR method)
 
-Análise temporal
+Correlation matrix with classification
 
-Insights automáticos
+Temporal trend analysis
 
-Visualizações profissionais
+Automated insights generation
 
-Exportação de relatórios
+Professional visualizations (4 chart types)
 
-Interface interativa
+Report export (TXT and CSV)
 
-🔜 Próximas Features
-Dashboard web com Streamlit
+Interactive menu interface
 
-Machine Learning para previsões
+Robust error handling
 
-Conexão com bancos de dados SQL
+🔜 Roadmap
+Streamlit web dashboard
 
-API REST para consultas
+Machine Learning predictions
 
-Testes automatizados com pytest
+SQL database connections
 
-Deploy em cloud (Railway/Heroku)
+REST API
 
-🤝 Como Contribuir
-Faça um Fork do projeto
+Automated tests with pytest
 
-Crie uma Branch (git checkout -b feature/NovaFeature)
+Cloud deployment (Railway/Heroku)
 
-Commit suas mudanças (git commit -m 'Adiciona nova feature')
+🤝 Contributing
+Contributions are welcome! Here's how:
 
-Push para a Branch (git push origin feature/NovaFeature)
+🍴 Fork the repository
 
-Abra um Pull Request
+🌿 Create a branch (git checkout -b feature/AmazingFeature)
 
-👨‍💻 Autor
-Seu Nome
+💾 Commit changes (git commit -m 'Add AmazingFeature')
+
+🚀 Push to branch (git push origin feature/AmazingFeature)
+
+📫 Open a Pull Request
+
+👨‍💻 Author
+Domenico
 
 https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white
 https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white
 https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white
 
-📝 Licença
-Este projeto está sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.
+⭐ Show Your Support
+If this project helped you, give it a ⭐️!
 
-🌟 Mostre seu apoio
-Se este projeto te ajudou, dê uma ⭐️ no repositório!
+📝 License
+Distributed under the MIT License. See LICENSE for more information.
 
-<div align="center"> <p>Desenvolvido com ❤️ e Python</p> <p>⭐ Não esqueça de dar uma estrela! ⭐</p> </div> ```
+<div align="center">
+Made with ❤️ and Python
+
+🇧🇷 Read in Portuguese | 🐛 Report Bug | ✨ Request Feature
+
+</div> ``
